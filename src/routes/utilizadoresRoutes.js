@@ -4,7 +4,8 @@ import {
   getAllAccounts,
   getEmployeeHistory,
   getCitizenHistory,
-} from "../controllers/utilizadoresContriller.js";
+  updateUserAccount,
+} from "../controllers/utilizadoresController.js";
 
 import {
   authenticateToken,
@@ -30,6 +31,13 @@ router.get(
   authenticateToken,
   requirePerfil("ADMINISTRADOR", "SUPER ADMIN"),
   getCitizenHistory,
+);
+
+router.patch(
+  "/utilizadores/:tipo/:id",
+  authenticateToken,
+  requirePerfil("ADMINISTRADOR", "SUPER ADMIN"),
+  updateUserAccount,
 );
 
 export default router;

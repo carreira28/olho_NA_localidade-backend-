@@ -232,4 +232,9 @@ const UpdateUserAccount = async (id, tipo, data, idAdmin) => {
   });
 };
 
-export { getAllAccounts, getEmployeeHistory, getCitizenHistory };
+export {
+  getAllAccounts,
+  getEmployeeHistory,
+  getCitizenHistory,
+  UpdateUserAccount,
+};

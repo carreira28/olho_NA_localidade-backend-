@@ -2,7 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import morgan from "morgan";
-import AuthRoutes from "./src/routes/AuthRoutes.js";
+import AuthRoutes from "./src/routes/authRoutes.js";
 import OcorrenciasRoutes from "./src/routes/ocorrenciasRoutes.js";
 import categoriaRoutes from "./src/routes/categoriaRoutes.js";
 import departamentoRoutes from "./src/routes/departamentoRoutes.js";

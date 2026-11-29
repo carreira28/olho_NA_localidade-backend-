@@ -33,5 +33,23 @@ const getCitizenHistory = async (req, res, next) => {
     next(err);
   }
 };
+const updateUserAccount = async (req, res, next) => {
+  try {
+    const utilizador = await userServices.updateUserAccount(
+      Number(req.params.id),
+      req.params.tipo,
+      req.body,
+      req.user.id,
+    );
+    return res.status(200).json(utilizador);
+  } catch (err) {
+    next(err);
+  }
+};
 
-export { getAllAccounts, getEmployeeHistory, getCitizenHistory };
+export {
+  getAllAccounts,
+  getEmployeeHistory,
+  getCitizenHistory,
+  updateUserAccount,
+};
