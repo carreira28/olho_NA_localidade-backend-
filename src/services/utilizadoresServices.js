@@ -78,8 +78,8 @@ const UpdateUserAccount = async (id, tipo, data, idAdmin) => {
     throw error;
   }
 
-  if (!Number.isInteger(id)) {
-    const error = new Error("Identificador inválido");
+  if (!["cidadao", "funcionario"].includes(tipo)) {
+    const error = new Error("Tipo de utilizador inválido");
     error.status = 400;
     throw error;
   }
