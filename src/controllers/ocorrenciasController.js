@@ -42,7 +42,6 @@ const createProblem = async (req, res, next) => {
   }
 };
 
-//!Não verificado
 const setLocation = async (req, res, next) => {
   try {
     const problema = await OcorrenciasServices.setLocation(
@@ -111,6 +110,20 @@ const rejectProblem = async (req, res, next) => {
   }
 };
 
+//!por verificar
+const updateState = async (req, res, next) => {
+  try {
+    const problem = await OcorrenciasServices.updateState(
+      Number(req.params.id),
+      req.body,
+      req.user.id,
+    );
+    return res.status(200).json(problem);
+  } catch (err) {
+    next(err);
+  }
+};
+
 export {
   getAllProblems,
   getProblem,
@@ -122,4 +135,5 @@ export {
   getPriorities,
   rejectProblem,
   validateProblem,
+  updateState,
 };

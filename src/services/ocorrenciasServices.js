@@ -1,6 +1,5 @@
 import prisma from "../prisma/client.js";
 
-//cidadão
 const getAllProblems = async (idCidadao) => {
   return await prisma.problema.findMany({
     where: { id_cidadao: idCidadao },
@@ -16,7 +15,6 @@ const getAllProblems = async (idCidadao) => {
   });
 };
 
-//cidadão
 const getProblem = async (idCidadao, id) => {
   if (!Number.isInteger(id)) {
     const error = new Error("Identificador inválido");
@@ -52,7 +50,6 @@ const getCategorias = async () => {
   });
 };
 
-//cidadão
 const createProblem = async (data, files, idCidadao) => {
   const { descricao } = data ?? {};
   const id_categoria = Number(data?.id_categoria);
@@ -411,6 +408,106 @@ const rejectProblem = async (id, idFuncionario) => {
   );
 };
 
+//!por testar
+const updateState = async (id, data, idFuncionario) => {
+  const { nome_estado } = data;
+
+  if (!Number.isInteger(id)) {
+    const error = new Error("Identificador inválido");
+    error.status = 400;
+    throw error;
+  }
+
+  if (!nome_estado) {
+    const error = new Error("Indica o novo estado");
+    error.status = 400;
+    throw error;
+  }
+
+  const PROXIMO_ESTADO = {
+    NAO_INICIADA: "EM ANALISE",
+    EM_ANALISE: "EM RESOLUCAO",
+    EM_RESOLUCAO: "RESOLVIDA",
+  };
+
+  return prisma.$transaction(
+    async (tx) => {
+      const funcionario = await tx.funcionarioMunicipal.findUnique({
+        where: { id_funcionarioMunicipal: idFuncionario },
+        select: { id_departamento: true },
+      });
+
+      if (!funcionario || !funcionario.id_departamento) {
+        const error = new Error("Funcionário sem departamento atribuído");
+        error.status = 403;
+        throw error;
+      }
+
+      const problema = await tx.problema.findUnique({
+        where: { id_problema: id },
+        include: incluirHistorico,
+      });
+
+      if (
+        !problema ||
+        problema.id_departamento !== funcionario.id_departamento
+      ) {
+        const error = new Error("Ocorrência não encontrada");
+        error.status = 404;
+        throw error;
+      }
+
+      const validacao = currentState(problema.historicoEstados, "VALIDACAO");
+      if (validacao?.toUpperCase() !== "VALIDADA") {
+        const error = new Error("A ocorrência ainda não foi validada");
+        error.status = 409;
+        throw error;
+      }
+
+      const atual = (
+        currentState(problema.historicoEstados, "RESOLUCAO") ?? "NAO_INICIADA"
+      ).toUpperCase();
+
+      if (atual === "RESOLVIDA") {
+        const error = new Error(
+          "A ocorrência já está resolvida e não pode ser alterada",
+        );
+        error.status = 409;
+        throw error;
+      }
+
+      const esperado = PROXIMO_ESTADO[atual];
+      if (nome_estado !== esperado) {
+        const error = new Error(
+          `Transição inválida: o próximo estado é ${esperado}`,
+        );
+        error.status = 409;
+        throw error;
+      }
+
+      const estado = await tx.estado.findUnique({
+        where: { nome_estado },
+      });
+      if (!estado) {
+        const error = new Error(`Estado "${nome_estado}" não existe`);
+        error.status = 500;
+        throw error;
+      }
+      await tx.historicoEstados.create({
+        data: {
+          id_problema: id,
+          id_estado: estado.id_estado,
+          id_funcionarioMunicipal: idFuncionario,
+          id_departamento: problema.id_departamento,
+        },
+      });
+
+      return { id_problema: id, resolucao: nome_estado };
+    },
+    { isolationLevel: "Serializable" },
+  );
+};
+
 export {
   getAllProblems,
   getProblem,
@@ -422,4 +519,5 @@ export {
   validateProblem,
   rejectProblem,
   getPriorities,
+  updateState,
 };

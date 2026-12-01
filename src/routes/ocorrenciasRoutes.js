@@ -10,6 +10,7 @@ import {
   getPriorities,
   rejectProblem,
   validateProblem,
+  updateState,
 } from "../controllers/ocorrenciasController.js";
 import {
   authenticateToken,
@@ -44,6 +45,14 @@ router.post(
   apenasCidadao,
   upload.array("fotos"),
   createProblem,
+);
+
+//!por testar
+router.put(
+  "/estado/:id",
+  authenticateToken,
+  requirePerfil("FUNCIONARIO MUNICIPAL"),
+  updateState,
 );
 
 router.patch(
