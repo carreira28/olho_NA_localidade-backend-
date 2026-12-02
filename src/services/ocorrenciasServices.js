@@ -119,7 +119,7 @@ const createProblem = async (data, files, idCidadao) => {
     include: { fotos: true, categoria: true },
   });
 };
-/*id_cidadao romovido para que o admin e o cidadao possam alterar a localização */
+
 const setLocation = async (id, data, user) => {
   const semValor = (v) => v === undefined || v === null || v === "";
   const latitude = semValor(data?.latitude) ? NaN : Number(data.latitude);

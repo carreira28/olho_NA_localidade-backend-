@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import {
   getAllDepartments,
+  getDepartment,
   createDepartments,
   updateDepartments,
 } from "../controllers/departamentosController.js";
@@ -18,6 +19,13 @@ router.get(
   authenticateToken,
   requirePerfil("ADMINISTRADOR", "SUPER ADMIN"),
   getAllDepartments,
+);
+
+router.get(
+  "/departamentos/:id",
+  authenticateToken,
+  requirePerfil("ADMINISTRADOR", "SUPER ADMIN"),
+  getDepartment,
 );
 
 router.post(

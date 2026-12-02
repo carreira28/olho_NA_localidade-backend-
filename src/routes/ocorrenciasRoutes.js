@@ -58,7 +58,7 @@ router.put(
 router.patch(
   "/problemas/:id/localizacao",
   authenticateToken,
-  apenasCidadao,
+  apenasCidadaoOuAdmin,
   setLocation,
 );
 router.patch(

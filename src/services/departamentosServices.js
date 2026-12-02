@@ -4,6 +4,36 @@ const getAllDepartments = async () => {
   return await prisma.departamento.findMany();
 };
 
+const getDepartment = async (id) => {
+  if (!Number.isInteger(id)) {
+    const error = new Error("Identificador inválido");
+    error.status = 400;
+    throw error;
+  }
+
+  const departamento = await prisma.departamento.findUnique({
+    where: { id_departamento: id },
+    include: {
+      categorias: {
+        select: { id_categoria: true, tipo_categoria: true },
+        orderBy: { tipo_categoria: "asc" },
+      },
+      funcionarios: {
+        select: { id_funcionarioMunicipal: true, nome: true, email: true },
+        orderBy: { nome: "asc" },
+      },
+    },
+  });
+
+  if (!departamento) {
+    const error = new Error("Departamento não encontrado");
+    error.status = 404;
+    throw error;
+  }
+
+  return departamento;
+};
+
 const createDepartments = async (data) => {
   const { nome_departamento, categorias } = data;
 
@@ -30,7 +60,10 @@ const createDepartments = async (data) => {
 
 //!testar melhor depois
 const updateDepartments = async (id, data) => {
-  const { nome_departamento } = data;
+  const nome_departamento =
+    typeof data?.nome_departamento === "string"
+      ? data.nome_departamento.trim()
+      : "";
   const categorias = data?.categorias;
 
   if (!Number.isInteger(id)) {
@@ -91,28 +124,27 @@ const updateDepartments = async (id, data) => {
       error.status = 400;
       throw error;
     }
+  }
 
-    const ocupadas = encontradas.filter((c) => c.id_departamento !== id);
-
-    if (ocupadas.length > 0) {
-      const error = new Error(
-        "Uma ou mais categorias já estão associadas a outro departamento",
-      );
+  try {
+    await prisma.$transaction([
+      prisma.departamento.update({
+        where: { id_departamento: id },
+        data: { nome_departamento },
+      }),
+      prisma.categoria.updateMany({
+        where: { id_categoria: { in: idsCategorias } },
+        data: { id_departamento: id },
+      }),
+    ]);
+  } catch (err) {
+    if (err.code === "P2002") {
+      const error = new Error("Já existe um departamento com esse nome");
       error.status = 409;
       throw error;
     }
+    throw err;
   }
-
-  await prisma.$transaction([
-    prisma.departamento.update({
-      where: { id_departamento: id },
-      data: { nome_departamento },
-    }),
-    prisma.categoria.updateMany({
-      where: { id_categoria: { in: idsCategorias } },
-      data: { id_departamento: id },
-    }),
-  ]);
 
   return prisma.departamento.findUnique({
     where: { id_departamento: id },
@@ -132,4 +164,9 @@ const updateDepartments = async (id, data) => {
   });
 };
 
-export { getAllDepartments, createDepartments, updateDepartments };
+export {
+  getAllDepartments,
+  getDepartment,
+  createDepartments,
+  updateDepartments,
+};

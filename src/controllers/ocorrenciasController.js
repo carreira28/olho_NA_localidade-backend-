@@ -47,6 +47,7 @@ const setLocation = async (req, res, next) => {
     const problema = await OcorrenciasServices.setLocation(
       Number(req.params.id),
       req.body,
+      req.user,
     );
     return res.status(200).json(problema);
   } catch (err) {

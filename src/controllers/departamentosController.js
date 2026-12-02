@@ -9,6 +9,17 @@ const getAllDepartments = async (req, res, next) => {
   }
 };
 
+const getDepartment = async (req, res, next) => {
+  try {
+    const departamento = await departamentosServices.getDepartment(
+      Number(req.params.id),
+    );
+    return res.status(200).json(departamento);
+  } catch (err) {
+    next(err);
+  }
+};
+
 const createDepartments = async (req, res, next) => {
   try {
     const departamento = await departamentosServices.createDepartments(
@@ -32,4 +43,9 @@ const updateDepartments = async (req, res, next) => {
   }
 };
 
-export { getAllDepartments, createDepartments, updateDepartments };
+export {
+  getAllDepartments,
+  getDepartment,
+  createDepartments,
+  updateDepartments,
+};
