@@ -21,13 +21,13 @@ router.get(
   getAllAccounts,
 );
 router.get(
-  "/utilizadore/funcionario/historico/:id",
+  "/utilizadores/funcionario/:id/historico",
   authenticateToken,
   requirePerfil("ADMINISTRADOR", "SUPER ADMIN"),
   getEmployeeHistory,
 );
 router.get(
-  "/utilizadore/cidadao/historico/:id",
+  "/utilizadores/cidadao/:id/historico",
   authenticateToken,
   requirePerfil("ADMINISTRADOR", "SUPER ADMIN"),
   getCitizenHistory,

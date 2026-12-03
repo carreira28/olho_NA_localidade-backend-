@@ -1,26 +1,43 @@
 import prisma from "../prisma/client.js";
 
 const getAllAccounts = async () => {
-  const [cidadaos, funcionarios] = await Promise.all([
+  const [cidadaos, funcionarios, estados] = await Promise.all([
     prisma.cidadao.findMany({
-      include: {
+      select: {
+        id_cidadao: true,
+        nome: true,
+        email: true,
+        data_registo: true,
+        id_estado_conta: true,
         estadoConta: true,
       },
+      orderBy: { nome: "asc" },
     }),
-
     prisma.funcionarioMunicipal.findMany({
-      include: {
+      where: {
+        perfil: {
+          tipo_utilizador: {
+            not: "SUPER ADMIN",
+          },
+        },
+      },
+      select: {
+        id_funcionarioMunicipal: true,
+        nome: true,
+        email: true,
+        data_registo: true,
+        id_estado_conta: true,
+        id_departamento: true,
         estadoConta: true,
         perfil: true,
         departamento: true,
       },
+      orderBy: { nome: "asc" },
     }),
+    prisma.estadoConta.findMany({ orderBy: { id_estado_conta: "asc" } }),
   ]);
 
-  return {
-    cidadaos,
-    funcionarios,
-  };
+  return { cidadaos, funcionarios, estados };
 };
 
 const getCitizenHistory = async (id) => {
@@ -85,7 +102,7 @@ const emailEmUso = async (tx, email, tipo, id) => {
   return false;
 };
 
-const UpdateUserAccount = async (id, tipo, data, idAdmin) => {
+const updateUserAccount = async (id, tipo, data, idAdmin) => {
   const { nome, email } = data;
   const id_estado_conta = Number(data?.id_estado_conta);
 
@@ -236,5 +253,5 @@ export {
   getAllAccounts,
   getEmployeeHistory,
   getCitizenHistory,
-  UpdateUserAccount,
+  updateUserAccount,
 };
