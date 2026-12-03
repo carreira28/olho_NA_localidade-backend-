@@ -35,7 +35,7 @@ const getCitizenHistory = async (req, res, next) => {
 };
 const updateUserAccount = async (req, res, next) => {
   try {
-    const utilizador = await userServices.updateUserAccount(
+    const utilizador = await utilizadoresServices.updateUserAccount(
       Number(req.params.id),
       req.params.tipo,
       req.body,
