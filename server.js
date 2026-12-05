@@ -11,8 +11,12 @@ import { notFound, errorHandler } from "./src/middlewares/errorHandler.js";
 
 const app = express();
 
+const origensPermitidas = (process.env.CORS_ORIGINS || "http://localhost:5173")
+  .split(",")
+  .map((o) => o.trim());
+
 app.use(express.json());
-app.use(cors());
+app.use(cors({ origin: origensPermitidas }));
 app.use(morgan("dev"));
 
 const PORT = process.env.SERVER_PORT || 3000;

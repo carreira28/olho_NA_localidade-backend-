@@ -196,7 +196,13 @@ const getProblemForManagement = async (id, user) => {
 
   const where = { id_problema: id };
   if (!eAdmin) {
+    if (!user.departamento) {
+      const error = new Error("Funcionário sem departamento atribuído");
+      error.status = 403;
+      throw error;
+    }
     where.id_departamento = user.departamento;
+    where.historicoEstados = { some: { estado: { nome_estado: "VALIDADA" } } };
   }
 
   const problema = await prisma.problema.findFirst({
