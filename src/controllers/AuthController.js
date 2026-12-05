@@ -1,8 +1,8 @@
-import * as AuthServices from "../services/authServices.js";
+import * as authServices from "../services/authServices.js";
 
 const signup = async (req, res, next) => {
   try {
-    const resultado = await AuthServices.signup(req.body);
+    const resultado = await authServices.signup(req.body);
     return res.status(201).json(resultado);
   } catch (err) {
     next(err);
@@ -11,7 +11,7 @@ const signup = async (req, res, next) => {
 
 const signin = async (req, res, next) => {
   try {
-    const resultado = await AuthServices.signin(req.body);
+    const resultado = await authServices.signin(req.body);
     return res.status(200).json(resultado);
   } catch (err) {
     next(err);
@@ -20,7 +20,7 @@ const signin = async (req, res, next) => {
 
 const createEmployee = async (req, res, next) => {
   try {
-    const funcionario = await AuthServices.createEmployee(
+    const funcionario = await authServices.createEmployee(
       req.body,
       req.user.id,
     );

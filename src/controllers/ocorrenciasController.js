@@ -1,8 +1,8 @@
-import * as OcorrenciasServices from "../services/ocorrenciasServices.js";
+import * as ocorrenciasServices from "../services/ocorrenciasServices.js";
 
 const getAllProblems = async (req, res, next) => {
   try {
-    const problem = await OcorrenciasServices.getAllProblems(req.user.id);
+    const problem = await ocorrenciasServices.getAllProblems(req.user.id);
     return res.status(200).json(problem);
   } catch (err) {
     next(err);
@@ -11,7 +11,7 @@ const getAllProblems = async (req, res, next) => {
 
 const getProblem = async (req, res, next) => {
   try {
-    const problem = await OcorrenciasServices.getProblem(
+    const problem = await ocorrenciasServices.getProblem(
       req.user.id,
       Number(req.params.id),
     );
@@ -23,7 +23,7 @@ const getProblem = async (req, res, next) => {
 
 const getCategorias = async (req, res, next) => {
   try {
-    return res.status(200).json(await OcorrenciasServices.getCategorias());
+    return res.status(200).json(await ocorrenciasServices.getCategorias());
   } catch (err) {
     next(err);
   }

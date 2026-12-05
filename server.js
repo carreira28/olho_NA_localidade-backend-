@@ -2,8 +2,8 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import morgan from "morgan";
-import AuthRoutes from "./src/routes/authRoutes.js";
-import OcorrenciasRoutes from "./src/routes/ocorrenciasRoutes.js";
+import authRoutes from "./src/routes/authRoutes.js";
+import ocorrenciasRoutes from "./src/routes/ocorrenciasRoutes.js";
 import categoriaRoutes from "./src/routes/categoriaRoutes.js";
 import departamentoRoutes from "./src/routes/departamentoRoutes.js";
 import utilizadoresRoutes from "./src/routes/utilizadoresRoutes.js";
@@ -17,8 +17,8 @@ app.use(morgan("dev"));
 
 const PORT = process.env.SERVER_PORT || 3000;
 
-app.use("/auth", AuthRoutes);
-app.use("/api", OcorrenciasRoutes);
+app.use("/auth", authRoutes);
+app.use("/api", ocorrenciasRoutes);
 app.use("/gestaoCategoria", categoriaRoutes);
 app.use("/gestaoDepartamento", departamentoRoutes);
 app.use("/gestaoUtilizadores", utilizadoresRoutes);
