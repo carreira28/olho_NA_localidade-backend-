@@ -258,7 +258,18 @@ const currentState = (historico, tipo) =>
 
 const incluirHistorico = {
   historicoEstados: {
-    include: { estado: { include: { tipo: true } } },
+    include: {
+      estado: {
+        include: {
+          tipo: true,
+        },
+      },
+      funcionario: {
+        select: {
+          nome: true,
+        },
+      },
+    },
     orderBy: [{ data_hora: "desc" }, { id_historicoEstados: "desc" }],
   },
 };
@@ -426,8 +437,8 @@ const updateState = async (id, data, idFuncionario) => {
 
   const PROXIMO_ESTADO = {
     NAO_INICIADA: "EM ANALISE",
-    EM_ANALISE: "EM RESOLUCAO",
-    EM_RESOLUCAO: "RESOLVIDA",
+    "EM ANALISE": "EM RESOLUCAO",
+    "EM RESOLUCAO": "RESOLVIDA",
   };
 
   return prisma.$transaction(
