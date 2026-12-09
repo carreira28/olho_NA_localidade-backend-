@@ -161,8 +161,8 @@ const createEmployee = async (data, idAdmin) => {
 const signin = async (data) => {
   const { email, password } = data ?? {};
 
-  if (!email) {
-    const error = new Error("Indica o email");
+  if (!email || !password) {
+    const error = new Error("Indica o email e a password");
     error.status = 400;
     throw error;
   }

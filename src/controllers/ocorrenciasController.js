@@ -57,7 +57,7 @@ const setLocation = async (req, res, next) => {
 
 const getPriorities = async (req, res, next) => {
   try {
-    return res.status(200).json(await OcorrenciasServices.getPriorities());
+    return res.status(200).json(await ocorrenciasServices.getPriorities());
   } catch (err) {
     next(err);
   }
