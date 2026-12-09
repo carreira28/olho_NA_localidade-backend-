@@ -31,7 +31,7 @@ const getCategorias = async (req, res, next) => {
 
 const createProblem = async (req, res, next) => {
   try {
-    const problem = await OcorrenciasServices.createProblem(
+    const problem = await ocorrenciasServices.createProblem(
       req.body,
       req.files,
       req.user.id,
@@ -44,7 +44,7 @@ const createProblem = async (req, res, next) => {
 
 const setLocation = async (req, res, next) => {
   try {
-    const problema = await OcorrenciasServices.setLocation(
+    const problema = await ocorrenciasServices.setLocation(
       Number(req.params.id),
       req.body,
       req.user,
@@ -65,7 +65,7 @@ const getPriorities = async (req, res, next) => {
 
 const getProblemForManagement = async (req, res, next) => {
   try {
-    const problema = await OcorrenciasServices.getProblemForManagement(
+    const problema = await ocorrenciasServices.getProblemForManagement(
       Number(req.params.id),
       req.user,
     );
@@ -77,7 +77,7 @@ const getProblemForManagement = async (req, res, next) => {
 
 const getProblemsForManagement = async (req, res, next) => {
   try {
-    const problemas = await OcorrenciasServices.getProblemsForManagement(
+    const problemas = await ocorrenciasServices.getProblemsForManagement(
       req.user,
     );
     return res.status(200).json(problemas);
@@ -88,7 +88,7 @@ const getProblemsForManagement = async (req, res, next) => {
 
 const validateProblem = async (req, res, next) => {
   try {
-    const problem = await OcorrenciasServices.validateProblem(
+    const problem = await ocorrenciasServices.validateProblem(
       Number(req.params.id),
       req.body,
       req.user.id,
@@ -101,7 +101,7 @@ const validateProblem = async (req, res, next) => {
 
 const rejectProblem = async (req, res, next) => {
   try {
-    const problem = await OcorrenciasServices.rejectProblem(
+    const problem = await ocorrenciasServices.rejectProblem(
       Number(req.params.id),
       req.user.id,
     );
@@ -111,10 +111,9 @@ const rejectProblem = async (req, res, next) => {
   }
 };
 
-//!por verificar
 const updateState = async (req, res, next) => {
   try {
-    const problem = await OcorrenciasServices.updateState(
+    const problem = await ocorrenciasServices.updateState(
       Number(req.params.id),
       req.body,
       req.user.id,
