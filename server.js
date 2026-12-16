@@ -14,6 +14,15 @@ const app = express();
 app.use(express.json());
 app.use(morgan("dev"));
 
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://olho-na-localidade-frontend.vercel.app",
+    ],
+  }),
+);
+
 const PORT = process.env.SERVER_PORT || 3000;
 
 app.use("/auth", authRoutes);
