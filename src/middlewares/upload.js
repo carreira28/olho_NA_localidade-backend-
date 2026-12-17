@@ -12,7 +12,7 @@ const storage = new CloudinaryStorage({
   cloudinary,
   params: {
     folder: "fotos",
-    allowed_formats: ["jpg", "jpeg", "png"],
+    allowed_formats: ["jpg", "png"],
   },
 });
 
